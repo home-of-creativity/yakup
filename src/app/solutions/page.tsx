@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { Awnings } from "@/components/Awnings";
 import { ContactSection } from "@/components/ContactSection";
-import { Gallery } from "@/components/Gallery";
-import { ServicePoints, SolutionCards, SpaceCards } from "@/components/OfferBoards";
-import { PergolaMood } from "@/components/PergolaMood";
-import { media, Photo } from "@/components/Photo";
-import { SectionMotion } from "@/components/SectionMotion";
+import { Icon } from "@/components/Icon";
+import { Outro } from "@/components/Outro";
+import { PageHero } from "@/components/PageHero";
+import { Pergolas } from "@/components/Pergolas";
+import { Showcase } from "@/components/Showcase";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { StickyCta } from "@/components/StickyCta";
+import { Spaces } from "@/components/Spaces";
+import { Work } from "@/components/Work";
 import { copy, site, whatsappHref } from "@/content/ar";
 import { assetPath } from "@/lib/asset-path";
 
@@ -68,103 +70,39 @@ export default function SolutionsPage() {
         fetchPriority="high"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }} />
-      <SectionMotion />
-      <div className="stripe" />
       <SiteHeader />
       <main id="main" tabIndex={-1}>
-        <section className="hero page-hero" id="top">
-          <div className="hero-media">
-            <Photo
-              stem="aluminum-roof"
-              alt="نظام ألمنيوم متحرك من أعمال يعقوب للمظلات"
-              widths={[...media["aluminum-roof"].widths]}
-              width={media["aluminum-roof"].width}
-              height={media["aluminum-roof"].height}
-              sizes="100vw"
-              priority
-            />
-          </div>
-          <div className="hero-shade" />
-          <div className="hero-pattern" aria-hidden="true" />
-          <div className="wrap page-hero-stage">
-            <div className="hero-copy">
-              <p className="kicker">{copy.heroKicker}</p>
-              <h1>{copy.solutionsPageTitle}</h1>
-              <p>{copy.solutionsPageLead}</p>
-              <div className="hero-actions">
-                <a className="btn btn-primary" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-                  {copy.ctaWhatsapp}
-                </a>
-                <a className="btn btn-secondary" href="#work">
-                  {copy.nav.work}
-                </a>
-              </div>
-              <nav className="page-jumps" aria-label="أقسام الصفحة">
-                <a href="#solutions">{copy.jumpSolutions}</a>
-                <a href="#services">{copy.jumpServices}</a>
-                <a href="#work">{copy.jumpWork}</a>
-              </nav>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="solutions">
-          <div className="wrap">
-            <h2>{copy.solutionsTitle}</h2>
-            <p className="lead">{copy.solutionsLead}</p>
-            <SolutionCards />
-          </div>
-        </section>
-
-        <section className="section pergola" id="services">
-          <div className="wrap split">
-            <div>
-              <h2>{copy.pergolaTitle}</h2>
-              <p className="lead">{copy.pergolaLead}</p>
-              <ServicePoints items={copy.pergolaPoints} />
-            </div>
-            <PergolaMood />
-          </div>
-        </section>
-
-        <section className="section" id="awnings">
-          <div className="wrap split">
-            <Photo
-              stem="garden-awning"
-              alt="مظلة بذراع كهربائي فوق ممر خارجي"
-              widths={[...media["garden-awning"].widths]}
-              width={media["garden-awning"].width}
-              height={media["garden-awning"].height}
-              sizes="(min-width: 760px) 520px, 100vw"
-            />
-            <div>
-              <h2>{copy.awningTitle}</h2>
-              <p className="lead">{copy.awningLead}</p>
-              <ServicePoints items={copy.awningItems} light />
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="spaces">
-          <div className="wrap">
-            <h2>{copy.spacesTitle}</h2>
-            <p className="lead">{copy.spacesLead}</p>
-            <SpaceCards />
-          </div>
-        </section>
-
-        <section className="section" id="work">
-          <div className="wrap">
-            <h2>{copy.workTitle}</h2>
-            <p className="lead">{copy.workLead}</p>
-            <Gallery />
-          </div>
-        </section>
-
+        <PageHero
+          stem="aluminum-roof"
+          alt="نظام ألمنيوم متحرك من أعمال يعقوب للمظلات"
+          title={copy.solutionsPageTitle}
+          lead={copy.solutionsPageLead}
+          actions={
+            <>
+              <a className="btn" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
+                <Icon name="chat" />
+                {copy.ctaWhatsapp}
+              </a>
+              <a className="btn btn-ghost" href="#work">
+                {copy.nav.work}
+              </a>
+            </>
+          }
+          jumps={[
+            { href: "#solutions", label: copy.jumpSolutions },
+            { href: "#services", label: copy.jumpServices },
+            { href: "#work", label: copy.jumpWork },
+          ]}
+        />
+        <Showcase />
+        <Pergolas id="services" />
+        <Awnings />
+        <Spaces />
+        <Work />
         <ContactSection />
+        <Outro />
       </main>
       <SiteFooter />
-      <StickyCta />
     </>
   );
 }

@@ -15,6 +15,7 @@ export const site = {
   instagram: "https://www.instagram.com/yakubtente.sy/",
   instagramHandle: "@yakubtente.sy",
   facebook: "https://fb.com/yakobjamal4",
+  facebookHandle: "fb.com/yakobjamal4",
   maps: "https://www.google.com/maps/search/?api=1&query=%D8%AF%D9%85%D8%B4%D9%82%20%D8%B7%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1%20%D8%A7%D9%88%D9%84%20%D8%B7%D8%B1%D9%8A%D9%82%20%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%AD%D8%A9",
   url: "https://yakubtente.sy",
   locale: "ar",
@@ -22,6 +23,10 @@ export const site = {
 
 export const copy = {
   skip: "تخطي إلى المحتوى",
+  menuOpen: "فتح القائمة",
+  navMain: "التنقل الرئيسي",
+  navMobile: "قائمة الجوال",
+  pageSections: "أقسام الصفحة",
   nav: {
     home: "الرئيسية",
     about: "من نحن",
@@ -45,6 +50,10 @@ export const copy = {
   mapsLabel: "الموقع على الخريطة",
   heroKicker: "دمشق، سوريا",
   heroTitle: "ليست مجرد مظلة... بل عالم من الفخامة",
+  heroTitleLines: ["ليست مجرد مظلة...", "بل عالم من الفخامة"],
+  heroIndexLabel: "حلول يعقوب للمظلات",
+  logoReplay: "شعار يعقوب للمظلات، اضغط لإعادة تشغيل حركة الافتتاح",
+  taglineAccent: "في كل تفصيل",
   heroLead:
     "نقدّم في دمشق برغولات حديثة، ومظلات كهربائية، ومظلات بذراع للكراجات، وأنظمة ألمنيوم متحركة للمنازل والمطاعم والمساحات الخارجية.",
   aboutTitle: "من نحن",
@@ -53,6 +62,7 @@ export const copy = {
     "يعقوب للمظلات، المعروفة باسم YAKUP، شركة مقرها دمشق متخصصة في أنظمة التظليل الكهربائية. نركّب البرغولات والمظلات ذات الذراع وأنظمة الألمنيوم للمساحات الخارجية في المنازل والحدائق والمسابح والمطاعم وكراجات السيارات، مع عناية واضحة بشكل المشروع النهائي.",
   aboutQuote: "الفخامة بالتفاصيل",
   aboutQuote2: "راحة البال تبدأ بالاختيار الصحيح",
+  aboutAlt: "نظام ألمنيوم متحرك فوق جلسة خارجية من أعمال يعقوب للمظلات",
   aboutFacts: [
     { title: "المقر", body: "دمشق - طريق المطار - اول طريق المليحة" },
     { title: "الاسم التجاري", body: "يعقوب للمظلات | YAKUP" },
@@ -120,6 +130,7 @@ export const copy = {
       ],
     },
   ],
+  pergolaKicker: "البرغولات",
   pergolaTitle: "برغولات للحدائق والمسابح والمطاعم",
   pergolaLead:
     "برغولات حديثة بسقف قماشي وإضاءة LED خطية، للمساحات التي تحتاج ظلاً أنيقاً نهاراً وأجواء دافئة ليلاً.",
@@ -149,8 +160,12 @@ export const copy = {
       alt: "نظام ألمنيوم متحرك",
     },
   ],
+  moodLabel: "أجواء البرغولا",
+  dayAlt: "سقف مظلل نهاراً من أعمال يعقوب للمظلات",
+  nightAlt: "برغولا ليلية بإضاءة خطية",
   dayLabel: "أجواء النهار",
   nightLabel: "إضاءة المساء",
+  awningAlt: "مظلة بذراع كهربائي فوق ممر خارجي",
   awningTitle: "مظلات كهربائية للمساحات الخارجية",
   awningLead:
     "مظلات تُفتح وتُغلق بالتحكم الكهربائي، ومنها المظلة ذات الذراع فوق ممرات الحدائق وفي كراجات السيارات.",
@@ -181,6 +196,7 @@ export const copy = {
     },
   ],
   spacesTitle: "مجالات الاستخدام",
+  spacesHeading: "لكل مساحة حل يناسب استخدامها",
   spacesLead:
     "من الجلسات المنزلية إلى المساحات التجارية المفتوحة، لكل مساحة حل يناسب استخدامها.",
   spaces: [
@@ -235,6 +251,7 @@ export const copy = {
   ],
   workTitle: "من أعمالنا",
   workLead: "مشاريع منفّذة في مواقعها الحقيقية في دمشق.",
+  workMore: "المزيد على إنستغرام",
   gallery: [
     {
       stem: "night-wide",
@@ -287,6 +304,7 @@ export const copy = {
   ],
   whyTitle: "ما يميز يعقوب للمظلات",
   whyQuote: "الفخامة هي التفاصيل التي تصنع الفرق",
+  whyQuoteAccent: "التفاصيل",
   why: [
     {
       title: "تنوع الحلول",
@@ -364,6 +382,7 @@ export const copy = {
   formMessage: "تفاصيل الطلب",
   formSubmit: "إرسال عبر واتساب",
   formSent: "تم تجهيز رسالتك. أكمل الإرسال من واتساب.",
+  formHint: "تُجهَّز رسالتك وتُفتح في واتساب لإكمال الإرسال.",
   formWhatsappLead: "مرحبا، أود الاستفسار عن أنظمة التظليل لدى يعقوب للمظلات.",
   formErrorName: "يرجى كتابة الاسم.",
   formErrorPhone: "يرجى كتابة رقم هاتف سوري صحيح، مثل 0969824071.",

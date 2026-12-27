@@ -1,17 +1,22 @@
-import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Alexandria } from "next/font/google";
 import { ImageCache } from "@/components/ImageCache";
+import { MotionFallback } from "@/components/MotionFallback";
 import { JsonLd } from "@/components/JsonLd";
 import { copy, site } from "@/content/ar";
-import { assetPath, basePath } from "@/lib/asset-path";
+import { assetPath } from "@/lib/asset-path";
 import "./globals.css";
 
-const cairo = Cairo({
+// Alexandria is a variable font, so one file covers every weight the design uses.
+const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
-  weight: ["400", "600", "700", "900"],
   display: "swap",
-  variable: "--font-cairo",
+  variable: "--font-alexandria",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#151213",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -44,19 +49,16 @@ export const metadata: Metadata = {
   },
 };
 
-const introBoot = `try{var base="${basePath}";var path=(location.pathname.replace(/\\/+$/,"")||"/");var home=path==="/"||path===base;if(!home||sessionStorage.getItem("yakup-intro-seen")==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("skip-intro","intro-complete")}else{document.documentElement.classList.add("intro-playing")}}catch(e){}document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest(".mobile-nav a");if(!a)return;var d=a.closest("details");if(d)d.open=false;});`;
+// Runs before first paint. It flags browsers without scroll-driven animations so the
+// stylesheet can hold the reveals for the observer in MotionFallback, and it closes the
+// mobile menu when one of its links is followed or the page is clicked elsewhere.
+const boot = `try{var d=document.documentElement;if(!(window.CSS&&CSS.supports&&CSS.supports("animation-timeline: view()"))&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("io")}catch(e){}document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var m=document.querySelector(".hd-menu[open]");if(m&&(t.closest(".hd-drop a")||!t.closest(".hd-menu")))m.open=false});`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="ar"
-      dir="rtl"
-      className={cairo.variable}
-      suppressHydrationWarning
-      style={{ ["--pattern-mark" as string]: `url("${assetPath("/brand/pattern-mark.svg")}")` }}
-    >
+    <html lang="ar" dir="rtl" className={alexandria.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introBoot }} />
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -64,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <JsonLd />
         <ImageCache />
+        <MotionFallback />
         {children}
       </body>
     </html>
