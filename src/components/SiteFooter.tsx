@@ -2,34 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { copy, site, telHref, whatsappHref } from "@/content/ar";
-import { assetPath } from "@/lib/asset-path";
+import { copy, site, telHref } from "@/content/ar";
 
 export function SiteFooter() {
-  const pathname = usePathname();
-  const workHref = pathname.startsWith("/solutions") ? "/solutions/#work" : "/#work";
+  const here = usePathname().startsWith("/solutions") ? "/solutions/" : "/";
   const links = [
     { href: "/", label: copy.nav.home },
     { href: "/#about", label: copy.nav.about },
     { href: "/solutions/", label: copy.nav.solutions },
-    { href: workHref, label: copy.nav.work },
+    { href: `${here}#work`, label: copy.nav.work },
     { href: "/#why", label: copy.nav.why },
     { href: "/#faq", label: copy.nav.faq },
-    { href: "/#contact", label: copy.nav.contact },
+    { href: `${here}#contact`, label: copy.nav.contact },
   ];
 
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-grid">
-        <div className="footer-brand">
-          <Link href="/" aria-label={site.name}>
-            <img src={assetPath("/brand/logo-reversed.svg")} alt={site.name} width={168} height={83} />
-          </Link>
-          <p className="footer-tagline">{site.tagline}</p>
+    <footer className="ft">
+      <div className="w ft-grid">
+        <div className="ft-brand">
+          <p>
+            {site.name} | {site.brand}
+          </p>
           <p>{copy.footerLead}</p>
         </div>
 
-        <nav className="footer-col" aria-label={copy.footerNav}>
+        <nav aria-label={copy.footerNav}>
           <h2>{copy.footerNav}</h2>
           <ul>
             {links.map((link) => (
@@ -40,38 +37,35 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <div className="footer-col">
+        <div>
           <h2>{copy.footerContact}</h2>
-          <p>
+          <div className="ft-c">
             <a href={site.maps} target="_blank" rel="noopener noreferrer">
               {site.address}
             </a>
-          </p>
-          <p className="footer-phones" dir="ltr">
-            <a href={telHref(site.phones.primary)}>{site.phones.primary}</a>
-            <a href={telHref(site.phones.secondary)}>{site.phones.secondary}</a>
-          </p>
-          <p className="footer-social">
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer" dir="ltr">
-              {site.instagramHandle}
-            </a>
-            <a href={site.facebook} target="_blank" rel="noopener noreferrer" dir="ltr">
-              fb.com/yakobjamal4
-            </a>
-          </p>
-          <div className="footer-actions">
-            <a className="btn btn-primary" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-              {copy.ctaWhatsapp}
-            </a>
-            <a className="btn btn-secondary" href={telHref(site.phones.secondary)}>
-              {copy.ctaCall}
-            </a>
+            <div className="row">
+              <a href={telHref(site.phones.primary)} dir="ltr">
+                {site.phones.primary}
+              </a>
+              <a href={telHref(site.phones.secondary)} dir="ltr">
+                {site.phones.secondary}
+              </a>
+            </div>
+            <div className="row">
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer" dir="ltr">
+                {site.instagramHandle}
+              </a>
+              <a href={site.facebook} target="_blank" rel="noopener noreferrer" dir="ltr">
+                {site.facebookHandle}
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="wrap footer-bottom">
+      <div className="w ft-bot">
         <p>{copy.footerNote}</p>
+        <p>{site.tagline}</p>
       </div>
     </footer>
   );

@@ -2,57 +2,67 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { copy, whatsappHref } from "@/content/ar";
+import { Icon } from "@/components/Icon";
+import { copy, site, whatsappHref } from "@/content/ar";
 import { assetPath } from "@/lib/asset-path";
 
 function navLinks(pathname: string) {
-  const onSolutions = pathname.startsWith("/solutions");
+  const here = pathname.startsWith("/solutions") ? "/solutions/" : "/";
   return [
-    { href: "/", label: copy.nav.home },
     { href: "/#about", label: copy.nav.about },
     { href: "/solutions/", label: copy.nav.solutions },
-    { href: onSolutions ? "/solutions/#work" : "/#work", label: copy.nav.work },
+    { href: `${here}#work`, label: copy.nav.work },
     { href: "/#why", label: copy.nav.why },
     { href: "/#faq", label: copy.nav.faq },
-    { href: "/#contact", label: copy.nav.contact },
+    { href: `${here}#contact`, label: copy.nav.contact },
   ];
 }
 
 export function SiteHeader() {
-  const pathname = usePathname();
-  const links = navLinks(pathname);
+  const links = navLinks(usePathname());
 
   return (
-    <header className="site-header">
-      <div className="wrap header-inner">
-        <Link className="brand-link" href="/" aria-label="يعقوب للمظلات">
-          <img src={assetPath("/brand/logo-primary.svg")} alt="يعقوب للمظلات" width={132} height={66} fetchPriority="low" />
-        </Link>
-        <nav className="nav-desktop" aria-label="التنقل الرئيسي">
-          {links.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
+    <header className="hd">
+      <div className="hd-fade">
+        <div className="hd-bar">
+          <div className="w hd-row">
+            <Link className="hd-brand" href="/" aria-label={site.name}>
+              <img src={assetPath("/brand/logo-mark.svg")} alt="" width={52} height={38} />
             </Link>
-          ))}
-        </nav>
-        <a className="btn btn-primary header-cta" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-          {copy.ctaWhatsapp}
-        </a>
-        <details className="menu-details">
-          <summary className="menu-btn" aria-label="فتح القائمة">
-            <span />
-          </summary>
-          <nav id="mobile-nav" className="mobile-nav" aria-label="قائمة الجوال">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-            <a className="btn btn-primary" href={whatsappHref()} target="_blank" rel="noopener noreferrer">
-              {copy.ctaWhatsapp}
-            </a>
-          </nav>
-        </details>
+            <nav className="hd-nav" aria-label={copy.navMain}>
+              {links.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <div className="hd-end">
+              <a
+                className="btn btn-sm hd-cta"
+                href={whatsappHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={copy.ctaWhatsapp}
+              >
+                <Icon name="chat" />
+                <span>{copy.ctaWhatsapp}</span>
+              </a>
+              <details className="hd-menu">
+                <summary aria-label={copy.menuOpen}>
+                  <Icon name="menu" />
+                </summary>
+                <nav className="hd-drop" aria-label={copy.navMobile}>
+                  <Link href="/">{copy.nav.home}</Link>
+                  {links.map((link) => (
+                    <Link key={link.href} href={link.href}>
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+              </details>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
   );

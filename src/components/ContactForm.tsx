@@ -1,7 +1,8 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { copy, whatsappHref } from "@/content/ar";
+import { Icon } from "@/components/Icon";
+import { copy, site, whatsappHref } from "@/content/ar";
 
 type Fields = {
   name: string;
@@ -69,77 +70,76 @@ export function ContactForm() {
     setSent(true);
   }
 
+  const describedBy = error ? "contact-form-error" : undefined;
+
   return (
-    <form className="contact-form" onSubmit={onSubmit} noValidate>
-      <div className="contact-form-grid">
-        <label>
-          <span>{copy.formName}</span>
-          <input
-            name="name"
-            type="text"
-            autoComplete="name"
-            value={fields.name}
-            onChange={(event) => update("name", event.target.value)}
-            required
-            aria-invalid={error === copy.formErrorName}
-            aria-describedby={error ? "contact-form-error" : undefined}
-          />
-        </label>
-        <label>
-          <span>{copy.formPhone}</span>
-          <input
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            dir="ltr"
-            value={fields.phone}
-            onChange={(event) => update("phone", event.target.value)}
-            required
-            aria-invalid={error === copy.formErrorPhone}
-            aria-describedby={error ? "contact-form-error" : undefined}
-          />
-        </label>
-        <label className="contact-form-span">
-          <span>{copy.formInterest}</span>
-          <select
-            name="interest"
-            value={fields.interest}
-            onChange={(event) => update("interest", event.target.value)}
-          >
-            {copy.formInterests.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="contact-form-span">
-          <span>{copy.formMessage}</span>
-          <textarea
-            name="message"
-            rows={4}
-            value={fields.message}
-            onChange={(event) => update("message", event.target.value)}
-            required
-            aria-invalid={error === copy.formErrorMessage}
-            aria-describedby={error ? "contact-form-error" : undefined}
-          />
-        </label>
-      </div>
+    <form className="ct-form rv s1" onSubmit={onSubmit} noValidate>
+      <label>
+        {copy.formName}
+        <input
+          name="name"
+          type="text"
+          autoComplete="name"
+          value={fields.name}
+          onChange={(event) => update("name", event.target.value)}
+          required
+          aria-invalid={error === copy.formErrorName}
+          aria-describedby={describedBy}
+        />
+      </label>
+      <label>
+        {copy.formPhone}
+        <input
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          dir="ltr"
+          placeholder={site.phones.primary}
+          value={fields.phone}
+          onChange={(event) => update("phone", event.target.value)}
+          required
+          aria-invalid={error === copy.formErrorPhone}
+          aria-describedby={describedBy}
+        />
+      </label>
+      <label className="full">
+        {copy.formInterest}
+        <select name="interest" value={fields.interest} onChange={(event) => update("interest", event.target.value)}>
+          {copy.formInterests.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="full">
+        {copy.formMessage}
+        <textarea
+          name="message"
+          rows={4}
+          value={fields.message}
+          onChange={(event) => update("message", event.target.value)}
+          required
+          aria-invalid={error === copy.formErrorMessage}
+          aria-describedby={describedBy}
+        />
+      </label>
       {error ? (
-        <p className="contact-form-error" id="contact-form-error" role="alert">
+        <p className="ct-msg err" id="contact-form-error" role="alert">
           {error}
         </p>
       ) : null}
       {sent ? (
-        <p className="contact-form-sent" role="status">
+        <p className="ct-msg ok" role="status">
           {copy.formSent}
         </p>
       ) : null}
-      <button className="btn btn-primary" type="submit">
+      <button className="btn btn-ink" type="submit">
+        <Icon name="chat" />
         {copy.formSubmit}
       </button>
+      <small>{copy.formHint}</small>
     </form>
   );
 }
